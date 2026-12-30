@@ -289,47 +289,9 @@ body.light-theme {
   transform: rotate(-5deg);
 }
 
-.phone-games {
-  background: linear-gradient(180deg, #0284c7 0%, #1e1b4b 100%);
-  transform: rotate(5deg) translateY(18px);
-}
-
 .phone-icon {
   font-size: 3rem;
   margin-bottom: 14px;
-}
-
-/* Stats Bar */
-.stats-bar {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: 18px;
-  padding: 22px;
-  margin: 30px 0 60px;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-}
-
-.stat-item {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  border-right: 1px solid var(--card-border);
-}
-
-.stat-item:last-child {
-  border-right: none;
-}
-
-.stat-item h3 {
-  font-size: 1.4rem;
-}
-
-.stat-item p {
-  font-size: 0.82rem;
-  color: var(--text-muted);
 }
 
 /* Section Headers */
@@ -350,7 +312,8 @@ body.light-theme {
 /* Popular Apps */
 .apps-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: minmax(0, 640px);
+  justify-content: center;
   gap: 24px;
   margin-bottom: 64px;
 }
@@ -383,10 +346,6 @@ body.light-theme {
 
 .logo-purple {
   background: linear-gradient(135deg, #a855f7, #6d28d9);
-}
-
-.logo-blue {
-  background: linear-gradient(135deg, #38bdf8, #2563eb);
 }
 
 .app-info h3 {
@@ -634,7 +593,7 @@ footer {
   .hero-grid, .apps-grid, .faq-promo-grid {
     grid-template-columns: 1fr;
   }
-  .stats-bar, .why-grid, .footer-grid {
+  .why-grid, .footer-grid {
     grid-template-columns: repeat(2, 1fr);
   }
   .hero h1 {
@@ -660,15 +619,22 @@ footer {
 }
 
 @media (max-width: 550px) {
-  .hero-features, .stats-bar, .why-grid, .footer-grid {
+  .hero-features, .why-grid, .footer-grid {
     grid-template-columns: 1fr;
   }
-  .stat-item {
-    border-right: none;
-    border-bottom: 1px solid var(--card-border);
-    padding-bottom: 10px;
-  }
-  .stat-item:last-child {
-    border-bottom: none;
-  }
 }
+
+/* Services & Payments */
+section[id], h2[id] { scroll-margin-top: 80px; }
+.legal-box h3 { font-size: 1.05rem; margin: 18px 0 6px; }
+.legal-box ol { color: var(--text-muted); padding-left: 20px; margin-bottom: 12px; }
+.legal-box a { color: #38bdf8; overflow-wrap: anywhere; }
+body.light-theme .legal-box a { color: #6d28d9; }
+body.light-theme .legal-box h2:not(.gradient-text) { color: #6d28d9; }
+@media (max-width: 550px) { .legal-box { padding: 22px; } }
+
+/* Keep the navbar on one line */
+.nav-links { gap: 2px; }
+.nav-links a { white-space: nowrap; padding: 8px 10px; font-size: 0.85rem; }
+.brand-text small { display: block; line-height: 1.4; }
+.hero { padding-bottom: 64px; }
